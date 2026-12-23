@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/strydesmades-products/'
+  base: './',
+  build: { rollupOptions: { input: ['index.html', 'concepts.html'] } }
 })
