@@ -1,4 +1,4 @@
-# Strydesmade products
+# strydesmades-products
 
 A static product concept prototype built with Vite.
 
