@@ -163,6 +163,12 @@ function setView(view) {
   timeLabel.textContent = meta[view][1]
 }
 
+screen.addEventListener('click', event => {
+  if (event.target.closest('.down-btn')) {
+    screen.scrollBy({ top: screen.clientHeight * 0.8, behavior: 'smooth' })
+  }
+})
+
 document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view)))
 document.querySelector('.back-btn').addEventListener('click', () => setView('home'))
 setView('home')
