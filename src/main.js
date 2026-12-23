@@ -36,7 +36,7 @@ app.innerHTML = `
       <footer class="bottom">
         <div class="compose">
           <button class="circle-btn" aria-label="Add attachment">${icons.plus}</button>
-          <button class="message">Send a message</button>
+          <a class="message" href="./index.html">Open workspace</a>
           <button class="circle-btn scan-btn" aria-label="Scan">${icons.scan}</button>
         </div>
         <nav class="nav" aria-label="Primary">
@@ -164,6 +164,9 @@ function setView(view) {
 }
 
 screen.addEventListener('click', event => {
+  const product = event.target.closest('[data-product]')?.dataset.product
+  const routes = { PipelineIQ: 'pipeline', 'Strydes EI': 'executive', SupplyIQ: 'supply', CustomerIQ: 'customer', OpsIQ: 'ops', 'Strydes Agents': 'agents' }
+  if (product && routes[product]) location.href = './index.html#' + routes[product]
   if (event.target.closest('.down-btn')) {
     screen.scrollBy({ top: screen.clientHeight * 0.8, behavior: 'smooth' })
   }
