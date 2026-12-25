@@ -12,9 +12,9 @@ export const site = {
 
 /**
  * Swap this for your Calendly (or other) booking URL when it is ready.
- * Leave the hash in place until then so the button still lands on the form.
+ * Leave it empty until then so the page does not offer a booking link that goes nowhere.
  */
-export const bookingUrl = '#audit-form'
+export const bookingUrl = ''
 
 export const nav = {
   how: { href: '#how-it-works', label: 'How it works' },
@@ -111,7 +111,7 @@ export const audit = {
   id: 'audit',
   eyebrow: 'Quote audit',
   heading: 'Request a Quote Audit.',
-  intro: 'Tell us about the branch, or book a 15-minute call.',
+  intro: 'Tell us about the branch and we will follow up to schedule the quote audit.',
   bookingLabel: 'Book a 15-min call',
   fields: {
     name: 'Name',
@@ -125,7 +125,7 @@ export const audit = {
   successTitle: 'Request received.',
   successBody:
     'Thank you. We will follow up at the work email you provided to schedule the quote audit.',
-  errorBody: 'The request could not be sent. Check the fields and try again.',
+  errorBody: 'The request could not be sent. Try again.',
   errorSummary: 'Check the highlighted fields.',
   requiredLabel: 'Required',
   privacy:

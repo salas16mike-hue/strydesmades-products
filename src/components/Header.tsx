@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { hero, nav, site } from '../content'
 
 export function Header() {
@@ -7,6 +7,32 @@ export function Header() {
   function close() {
     setOpen(false)
   }
+
+  useEffect(() => {
+    if (!open) return
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') close()
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      const header = document.querySelector('.site-header')
+      if (header && !header.contains(event.target as Node)) close()
+    }
+
+    function onScroll() {
+      close()
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [open])
 
   return (
     <header className="site-header">
@@ -34,6 +60,7 @@ export function Header() {
           onClick={() => setOpen((value) => !value)}
         >
           <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+          <span aria-hidden="true" />
           <span aria-hidden="true" />
           <span aria-hidden="true" />
         </button>

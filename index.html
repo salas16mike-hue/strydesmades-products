@@ -8,6 +8,7 @@
       name="description"
       content="Strydesmade builds and runs AI agents and revenue recovery for independent industrial distributors — open-quote follow-up, lapsed account recovery, and order-desk work."
     />
+    <link rel="canonical" href="https://strydesmade.com/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,14 +17,27 @@
     />
     <meta name="theme-color" content="#0f172a" />
     <title>Strydesmade — AI agents for industrial distributors</title>
-    <meta property="og:title" content="Strydesmade" />
-    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:title" content="Strydesmade — AI agents for industrial distributors" />
+    <meta
+      property="og:description"
+      content="Strydesmade builds and runs AI agents and revenue recovery for independent industrial distributors — open-quote follow-up, lapsed account recovery, and order-desk work."
+    />
+    <meta property="og:url" content="https://strydesmade.com/" />
+    <meta property="og:image" content="https://strydesmade.com/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://strydesmade.com/og.jpg" />
   </head>
   <body>
+    <form name="quote-audit" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="text" name="company" />
+      <input type="email" name="email" />
+      <input type="text" name="salesReps" />
+      <input type="text" name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { diagnostic } from '../content'
 import {
   formatUsd,
@@ -12,6 +12,7 @@ export function DiagnosticPreview() {
   const [tab, setTab] = useState<DiagnosticTab>('quotes')
   const rows = useMemo(() => opportunitiesFor(tab), [tab])
   const [selectedId, setSelectedId] = useState<string>(rows[0]?.id ?? '')
+  const auditPanelRef = useRef<HTMLElement>(null)
 
   const selected: Opportunity | undefined =
     rows.find((row) => row.id === selectedId) ?? rows[0]
@@ -22,6 +23,29 @@ export function DiagnosticPreview() {
     const nextRows = opportunitiesFor(next)
     setTab(next)
     setSelectedId(nextRows[0]?.id ?? '')
+  }
+
+  function selectRow(id: string) {
+    setSelectedId(id)
+    if (window.matchMedia('(max-width: 719px)').matches) {
+      window.requestAnimationFrame(() => {
+        auditPanelRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      })
+    }
+  }
+
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    const ids = diagnostic.tabs.map((item) => item.id)
+    const index = ids.indexOf(tab)
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault()
+      const delta = event.key === 'ArrowRight' ? 1 : -1
+      const next = ids[(index + delta + ids.length) % ids.length]
+      selectTab(next)
+      window.requestAnimationFrame(() => {
+        document.getElementById(`tab-${next}`)?.focus()
+      })
+    }
   }
 
   return (
@@ -47,9 +71,11 @@ export function DiagnosticPreview() {
                 type="button"
                 role="tab"
                 aria-selected={item.id === tab}
+                tabIndex={item.id === tab ? 0 : -1}
                 id={`tab-${item.id}`}
                 aria-controls="opportunity-panel"
                 onClick={() => selectTab(item.id)}
+                onKeyDown={onTabKeyDown}
               >
                 {item.label}
               </button>
@@ -62,7 +88,7 @@ export function DiagnosticPreview() {
             role="tabpanel"
             aria-labelledby={`tab-${tab}`}
           >
-            <div className="opportunity-list" role="list">
+            <div className="opportunity-list">
               {rows.map((row) => {
                 const active = selected?.id === row.id
                 return (
@@ -70,9 +96,8 @@ export function DiagnosticPreview() {
                     key={row.id}
                     className={active ? 'opportunity is-active' : 'opportunity'}
                     type="button"
-                    role="listitem"
                     aria-pressed={active}
-                    onClick={() => setSelectedId(row.id)}
+                    onClick={() => selectRow(row.id)}
                   >
                     <span className="opportunity-account">{row.account}</span>
                     <span className="opportunity-summary">{row.summary}</span>
@@ -85,7 +110,7 @@ export function DiagnosticPreview() {
               })}
             </div>
 
-            <aside className="audit-panel" aria-live="polite">
+            <aside className="audit-panel" aria-live="polite" ref={auditPanelRef}>
               <h3>{diagnostic.auditHeading}</h3>
               {selected ? (
                 <dl className="audit-grid">
@@ -110,6 +135,12 @@ export function DiagnosticPreview() {
                     <dt>Estimated gross profit</dt>
                     <dd>{formatUsd(selected.audit.estimatedGrossProfit)}</dd>
                   </div>
+                  {selected.audit.extra.map((field) => (
+                    <div key={field.label}>
+                      <dt>{field.label}</dt>
+                      <dd>{field.value}</dd>
+                    </div>
+                  ))}
                   <div className="audit-span">
                     <dt>Reason</dt>
                     <dd>{selected.audit.reason}</dd>
