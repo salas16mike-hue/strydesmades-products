@@ -4,6 +4,8 @@ Landing page for [strydesmade.com](https://strydesmade.com).
 
 GitHub Actions builds this site and deploys it to GitHub Pages when `main` changes.
 
+`netlify.toml` sets the Netlify build to `npm run build` and publishes `dist`.
+
 The earlier product prototype remains in this repository's git history.
 
 ## Run locally
