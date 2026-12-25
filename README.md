@@ -2,7 +2,7 @@
 
 Landing page for [strydesmade.com](https://strydesmade.com).
 
-GitHub Actions builds this site and deploys it to GitHub Pages when `main` changes.
+GitHub Actions builds this site and deploys it to GitHub Pages when `main` changes. Netlify can build the same site with `netlify.toml`.
 
 The earlier product prototype remains in this repository's git history.
 
@@ -23,4 +23,4 @@ npm run dev
 | Sample diagnostic rows | `src/data/sampleDiagnostic.ts` |
 | Colors, type, layout | `src/styles.css` |
 
-Until `formEndpoint` is set, the quote-audit form validates in the browser and shows the success state without sending data.
+On the published Netlify site, the quote-audit form posts to Netlify Forms when `formEndpoint` is empty. Local `npm run dev` still validates in the browser and shows the success state without sending data. Set `bookingUrl` to a real scheduling link before showing the booking button.

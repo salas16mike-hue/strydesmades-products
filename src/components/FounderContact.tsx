@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { audit, bookingUrl, founder } from '../content'
 import { isWorkEmail, submitQuoteAudit } from '../lib/submitQuoteAudit'
 
@@ -20,6 +20,11 @@ export function FounderContact() {
   const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const summaryRef = useRef<HTMLDivElement>(null)
+  const successRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (status === 'success') successRef.current?.focus()
+  }, [status])
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -51,6 +56,7 @@ export function FounderContact() {
       company: company.trim(),
       email: email.trim(),
       salesReps: salesReps.trim(),
+      botField: honeypot,
     })
 
     setStatus(result.ok ? 'success' : 'error')
@@ -82,7 +88,7 @@ export function FounderContact() {
           <p className="section-intro">{audit.intro}</p>
 
           {status === 'success' ? (
-            <div className="form-success" role="status">
+            <div className="form-success" role="status" tabIndex={-1} ref={successRef}>
               <h3>{audit.successTitle}</h3>
               <p>{audit.successBody}</p>
             </div>
@@ -208,6 +214,7 @@ export function FounderContact() {
               <label className="hp" aria-hidden="true">
                 Company website
                 <input
+                  name="bot-field"
                   tabIndex={-1}
                   autoComplete="off"
                   value={honeypot}
@@ -227,11 +234,13 @@ export function FounderContact() {
             </form>
           )}
 
-          <p className="booking-line">
-            <a href={bookingUrl} {...(bookingUrl.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}>
-              {audit.bookingLabel}
-            </a>
-          </p>
+          {bookingUrl.startsWith('http') ? (
+            <p className="booking-line">
+              <a href={bookingUrl} target="_blank" rel="noreferrer">
+                {audit.bookingLabel}
+              </a>
+            </p>
+          ) : null}
           <p className="privacy-line">{audit.privacy}</p>
         </div>
       </div>

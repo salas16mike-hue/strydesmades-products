@@ -25,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
   color-scheme: light;
 }
 
@@ -726,6 +727,11 @@ a:focus-visible,
   padding: 1rem;
   border: 1px solid var(--color-border);
   background: var(--color-background);
+}
+
+.form-success:focus {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 3px;
 }
 
 .form-success h3 {

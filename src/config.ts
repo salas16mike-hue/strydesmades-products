@@ -2,8 +2,8 @@
  * Integration points. Safe to change without touching layout or copy.
  *
  * formEndpoint:
- *   Empty string keeps the form in local demo mode: it validates, shows the
- *   success state, and does not send data anywhere.
+ *   Empty string posts to Netlify Forms on the published site.
+ *   Local `npm run dev` still validates and shows success without sending.
  *   When you have a backend, set this to the URL that accepts POST JSON
  *   with { name, company, email, salesReps }.
  *
